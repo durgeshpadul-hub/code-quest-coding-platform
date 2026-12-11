@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b16">
+  <meta name="description" content="CodeQuest — level up your JavaScript skills through challenges, quests and coding practice.">
+  <title>CodeQuest — Level Up Your Code</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="dashboard" aria-label="CodeQuest home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>code<span class="brand-accent">quest</span><small>LEVEL UP YOUR CODE</small></span>
+      </a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-page="dashboard"><span class="nav-icon">◫</span> Overview</button>
+        <button class="nav-link" data-page="arena"><span class="nav-icon">⌘</span> Coding arena <span class="nav-pill">12</span></button>
+        <button class="nav-link" data-page="quiz"><span class="nav-icon">▤</span> Quiz zone</button>
+        <button class="nav-link" data-page="missions"><span class="nav-icon">✦</span> Daily missions</button>
+      </nav>
+      <div class="nav-label nav-label-spaced">YOUR JOURNEY</div>
+      <nav class="main-nav">
+        <button class="nav-link" data-page="leaderboard"><span class="nav-icon">♜</span> Leaderboard</button>
+        <button class="nav-link" data-page="achievements"><span class="nav-icon">♧</span> Achievements</button>
+        <button class="nav-link" data-page="profile"><span class="nav-icon">◎</span> My profile</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-streak"><div class="streak-flame">✦</div><div><strong id="side-streak">0 day streak</strong><small>Keep your momentum</small></div></div>
+        <div class="sidebar-help"><span class="help-orb">?</span><div><strong>Need a hand?</strong><small>Practice makes progress.</small></div></div>
+        <div class="sidebar-footer">© 2026 CODEQUEST <span>v1.0.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="menu-toggle" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="page-breadcrumb">Overview</strong></div>
+        <div class="topbar-actions">
+          <button class="icon-button" id="theme-hint" title="Keyboard shortcuts" aria-label="Keyboard shortcuts">⌘</button>
+          <div class="top-user">
+            <div class="avatar avatar-small">D</div>
+            <div><strong id="top-username">Developer</strong><small>Quest member</small></div>
+            <span class="chevron">⌄</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="page active" id="page-dashboard">
+          <div class="welcome-row">
+            <div><div class="eyebrow"><span class="live-dot"></span> YOUR LEARNING HQ</div><h1>Welcome back, <span id="welcome-name">Developer</span><span class="wave">✦</span></h1><p class="muted">Every expert was once a beginner. Ready for today's quest?</p></div>
+            <button class="primary-button" data-go="arena">Explore challenges <span>↗</span></button>
+          </div>
+
+          <div class="hero-card">
+            <div class="hero-grid"></div>
+            <div class="hero-copy"><div class="hero-tag"><span>✦</span> YOUR NEXT LEVEL AWAITS</div><h2>Turn curiosity<br>into <span>mastery.</span></h2><p>Write code. Solve challenges. Earn XP.<br>Build the skills that move you forward.</p><button class="hero-button" data-go="arena">Start a challenge <span>→</span></button></div>
+            <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><div class="code-cube"><span>&lt;/&gt;</span><i></i></div><div class="floating-code fc-one">const skill = "you";</div><div class="floating-code fc-two">{ level: "up" }</div><div class="hero-spark spark-one">✦</div><div class="hero-spark spark-two">✧</div></div>
+            <div class="hero-bottom"><span><i></i> YOUR JOURNEY STARTS HERE</span><span>01 <b>/</b> 05</span></div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span>Total XP</span><span class="stat-icon purple">✧</span></div><strong id="stat-xp">0</strong><small><span class="positive">↗ Keep earning</span> through practice</small><div class="stat-line"><i style="width:34%"></i></div></article>
+            <article class="stat-card"><div class="stat-top"><span>Current level</span><span class="stat-icon blue">⌁</span></div><strong id="stat-level">01</strong><small id="stat-level-caption">Novice explorer</small><div class="level-track"><i id="level-progress" style="width:0%"></i></div></article>
+            <article class="stat-card"><div class="stat-top"><span>Day streak</span><span class="stat-icon orange">✦</span></div><strong id="stat-streak">0 <em>days</em></strong><small>Consistency is your superpower</small><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+            <article class="stat-card"><div class="stat-top"><span>Challenges solved</span><span class="stat-icon green">✓</span></div><strong id="stat-solved">0</strong><small>One solution at a time</small><div class="stat-line green-line"><i id="solved-progress" style="width:0%"></i></div></article>
+          </div>
+
+          <div class="section-heading"><div><div class="eyebrow">PICK UP WHERE YOU LEFT OFF</div><h2>Continue your quest</h2></div><button class="text-button" data-go="arena">View all challenges <span>→</span></button></div>
+          <div class="dashboard-bottom">
+            <article class="continue-card"><div class="continue-icon">{ }</div><div class="continue-info"><span class="difficulty easy">BEGINNER · 10 XP</span><h3>JavaScript Fundamentals</h3><p>Warm up with variables, strings and functions.</p><div class="continue-meta"><span>◷ 10 min</span><span>⌘ JavaScript</span></div></div><button class="round-arrow" data-go="arena" aria-label="Open challenges">↗</button></article>
+            <article class="daily-card"><div class="daily-card-top"><span class="eyebrow">DAILY QUEST</span><span class="quest-icon">✦</span></div><h3>Make today<br><span>count.</span></h3><p>Complete one coding challenge to keep your streak alive.</p><div class="daily-progress"><div><span>Today's progress</span><b id="daily-progress-label">0 / 1</b></div><div class="progress-track"><i id="daily-progress-bar"></i></div></div><button class="outline-button" data-go="missions">View mission <span>→</span></button></article>
+          </div>
+        </section>
+
+        <section class="page" id="page-arena">
+          <div class="page-heading"><div><div class="eyebrow">PRACTICE. EXPERIMENT. GROW.</div><h1>Coding <span>arena</span></h1><p class="muted">Sharpen your skills one challenge at a time.</p></div><div class="arena-xp"><span>✧</span><div><b id="arena-xp">0 XP</b><small>YOUR TOTAL XP</small></div></div></div>
+          <div class="filter-row"><div class="filter-tabs" id="challenge-filters"><button class="filter active" data-filter="all">All challenges</button><button class="filter" data-filter="Beginner">Beginner</button><button class="filter" data-filter="Intermediate">Intermediate</button><button class="filter" data-filter="Advanced">Advanced</button></div><div class="search-box"><span>⌕</span><input id="challenge-search" type="search" placeholder="Search challenges..."></div></div>
+          <div class="challenge-layout"><div class="challenge-list" id="challenge-list"></div><aside class="arena-aside"><div class="arena-side-card"><div class="eyebrow">YOUR PROGRESS</div><div class="big-progress"><div class="progress-ring"><span id="arena-percent">0%</span></div></div><h3>Keep pushing forward</h3><p>Every challenge you solve brings you closer to your next level.</p><div class="side-stat"><span>Completed</span><b id="arena-completed">0 / 6</b></div><div class="progress-track"><i id="arena-progress-bar"></i></div></div><div class="tip-card"><span class="tip-icon">✧</span><div><b>Quest tip</b><p>Read the instructions carefully, break the problem into smaller steps and test your solution.</p></div></div></aside></div>
+        </section>
+
+        <section class="page" id="page-editor">
+          <div class="editor-heading"><div><button class="back-link" data-go="arena">← Back to arena</button><div class="eyebrow">CODING CHALLENGE</div><h1 id="editor-title">Challenge title</h1><p class="muted" id="editor-subtitle">Solve the challenge to earn XP.</p></div><div class="editor-award"><span>✧</span><b id="editor-reward">+10 XP</b></div></div>
+          <div class="editor-layout">
+            <div class="problem-panel"><div class="panel-heading"><span>CHALLENGE BRIEF</span><span class="difficulty easy" id="editor-difficulty">BEGINNER</span></div><div id="editor-description" class="problem-description"></div><div class="example-box"><b>EXAMPLE</b><pre id="editor-example"></pre></div><div class="hint-box"><span>✦</span><div><b>Need a hint?</b><p id="editor-hint">Start with the simplest possible solution.</p></div></div><div class="test-summary"><span>◉</span><div><b>How it works</b><p>Run your code to see the output. Use the challenge's expected result to verify your solution.</p></div></div></div>
+            <div class="code-panel"><div class="code-toolbar"><div class="file-tab"><span class="js-badge">JS</span> solution.js <span class="unsaved-dot"></span></div><div class="editor-tools"><span>JavaScript</span><button id="reset-code" class="tool-button" title="Reset code">↺</button></div></div><div class="code-workspace"><div class="line-numbers" id="line-numbers">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8</div><textarea id="code-input" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="JavaScript code editor"></textarea></div><div class="run-toolbar"><span><i class="live-dot"></i> READY TO RUN</span><div><button class="clear-button" id="clear-output">Clear output</button><button class="run-button" id="run-code">▶ Run code</button></div></div><div class="console-panel"><div class="console-title"><span>⌁</span> CONSOLE <span class="console-status" id="console-status">Waiting for execution</span></div><div class="console-output" id="console-output"><span class="console-placeholder">Your output will appear here...</span></div></div><div class="submit-row"><span id="editor-feedback">Run your code and check the result.</span><button class="primary-button" id="complete-challenge">Complete challenge <span>→</span></button></div></div>
+          </div>
+        </section>
+
+        <section class="page" id="page-quiz">
+          <div class="page-heading"><div><div class="eyebrow">TEST YOUR KNOWLEDGE</div><h1>Quiz <span>zone</span></h1><p class="muted">Quick questions. Stronger fundamentals. More XP.</p></div><div class="arena-xp"><span>✧</span><div><b>+5 XP</b><small>PER CORRECT ANSWER</small></div></div></div>
+          <div class="quiz-layout"><div class="quiz-card" id="quiz-card"><div class="quiz-top"><span class="quiz-tag">JAVASCRIPT BASICS</span><span id="quiz-count">QUESTION 1 / 5</span></div><div class="quiz-progress"><i id="quiz-progress"></i></div><div id="quiz-content"></div></div><aside class="quiz-aside"><div class="quiz-aside-icon">⌘</div><h3>Think like a developer.</h3><p>Take your time. Learn from every answer and build a stronger foundation.</p><div class="quiz-reward"><span>✧</span><div><b>Up to 25 XP</b><small>Complete the quiz</small></div></div></aside></div>
+        </section>
+
+        <section class="page" id="page-missions">
+          <div class="page-heading"><div><div class="eyebrow">SMALL STEPS. BIG PROGRESS.</div><h1>Daily <span>missions</span></h1><p class="muted">A little practice every day goes a long way.</p></div><div class="mission-date" id="mission-date"></div></div>
+          <div class="mission-banner"><div><div class="eyebrow">TODAY'S QUEST</div><h2>Show up. <span>Level up.</span></h2><p>Complete a challenge or quiz today to build your streak.</p></div><div class="mission-planet">✦</div></div>
+          <div class="mission-grid" id="mission-list"></div>
+        </section>
+
+        <section class="page" id="page-leaderboard">
+          <div class="page-heading"><div><div class="eyebrow">THE QUEST NEVER STOPS</div><h1>Leaderboard</h1><p class="muted">A little friendly competition goes a long way.</p></div><div class="leader-season">SEASON 01 <span>✦</span></div></div>
+          <div class="leader-card"><div class="leader-head"><div><span class="eyebrow">TOP QUESTERS</span><h2>Hall of <span>fame</span></h2></div><span class="live-label"><i></i> LOCAL DEMO</span></div><div id="leaderboard-list"></div><p class="leader-note">Demo leaderboard · Other players are sample profiles. Your score updates as you earn XP.</p></div>
+        </section>
+
+        <section class="page" id="page-achievements">
+          <div class="page-heading"><div><div class="eyebrow">EVERY MILESTONE MATTERS</div><h1>Your <span>achievements</span></h1><p class="muted">Celebrate the progress you've made along the way.</p></div><div class="arena-xp"><span>♧</span><div><b id="badge-count">0 / 6</b><small>BADGES UNLOCKED</small></div></div></div>
+          <div class="achievement-grid" id="achievement-grid"></div>
+        </section>
+
+        <section class="page" id="page-profile">
+          <div class="page-heading"><div><div class="eyebrow">THIS IS YOUR JOURNEY</div><h1>My <span>profile</span></h1><p class="muted">Your coding identity, all in one place.</p></div></div>
+          <div class="profile-layout"><div class="profile-card"><div class="profile-cover"></div><div class="profile-avatar" id="profile-avatar">D</div><div class="profile-details"><h2 id="profile-name">Developer</h2><p>Frontend explorer · CodeQuest member</p><div class="profile-level"><span>LEVEL <b id="profile-level">01</b></span><span id="profile-xp">0 XP</span></div><div class="progress-track"><i id="profile-progress"></i></div><button class="outline-button" id="edit-name">Edit display name</button></div></div><div class="profile-stats"><article class="stat-card"><span>Total XP</span><strong id="profile-stat-xp">0</strong><small>Earned through practice</small></article><article class="stat-card"><span>Challenges solved</span><strong id="profile-stat-solved">0</strong><small>Keep going</small></article><article class="stat-card"><span>Current streak</span><strong id="profile-stat-streak">0 days</strong><small>Consistency counts</small></article><article class="stat-card"><span>Quiz answers</span><strong id="profile-stat-quiz">0</strong><small>Correct answers</small></article><div class="settings-card"><div><b>Reset demo progress</b><p>Clear your local XP, challenges and quiz history.</p></div><button class="danger-button" id="reset-progress">Reset</button></div></div></div>
+        </section>
+
+        <footer class="app-footer"><span>CODEQUEST <b>© 2026</b></span><span>Built for curious minds <i>✦</i></span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modal-backdrop"><div class="modal-card"><button class="modal-close" id="modal-close">×</button><div class="modal-symbol">✦</div><h2 id="modal-title">Nice work!</h2><p id="modal-message">You earned XP.</p><button class="primary-button" id="modal-action">Keep going <span>→</span></button></div></div>
+  <script src="js/data.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/challenges.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

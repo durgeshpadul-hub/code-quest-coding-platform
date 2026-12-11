@@ -1,0 +1,1 @@
+Place optional project icon files in this folder. The current interface uses CSS-built icons and symbols.
